@@ -7,7 +7,7 @@
   "plugins": [
     {
       "name": "found-issues",
-      "description": "Remembers the problems your agent notices, and brings them back when they matter.",
+      "description": "Writes down the bugs that your coding agent notices but doesn't fix, brings them back in later sessions, and fixes them with a second agent that checks the work.",
       "source": {
         "source": "url",
         "url": "https://github.com/AltDoug/found-issues.git",
