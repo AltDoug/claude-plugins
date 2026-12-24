@@ -1,69 +1,37 @@
-# altdoug-plugins
+# AltDoug's plugins for Claude Code and Codex
 
-Personal aggregator marketplace for Claude Code plugins built by [AltDoug](https://github.com/AltDoug).
+One marketplace for the plugins by [AltDoug](https://github.com/AltDoug).
+
+| Plugin | What it does |
+| --- | --- |
+| **[Found Issues](https://github.com/AltDoug/found-issues)** | Writes down the bugs that your coding agent notices but doesn't fix, brings them back in later sessions, and fixes them with a second agent that checks the work. Free and open source, for Claude Code, Codex and Antigravity. |
 
 ## Install
 
+**Claude Code**, then start a new session:
+
 ```
 /plugin marketplace add AltDoug/claude-plugins
+/plugin install found-issues@altdoug-plugins
 ```
 
-Then install any plugin from the catalog:
+**Codex**, then start a new session and approve the hooks with `/hooks`:
 
-```
-/plugin install <plugin-name>@altdoug-plugins
-/reload-plugins
-```
-
-### Codex
-
-The same marketplace works in OpenAI Codex for plugins that ship
-dual-harness support (currently `found-issues`):
-
-```
+```bash
 codex plugin marketplace add AltDoug/claude-plugins
-codex plugin add found-issues
+codex plugin add found-issues@altdoug-plugins
 ```
 
-Check each plugin's README for harness-specific setup steps.
+For Antigravity see [Found Issues](https://github.com/AltDoug/found-issues#install).
 
-**Naming heads-up**: the marketplace is added with `AltDoug/claude-plugins`
-(the GitHub `org/repo` path) but referenced as `altdoug-plugins` in
-plugin-install commands and `/plugin marketplace remove` (the manifest
-`name` field in `marketplace.json`). Claude Code uses the repo path for
-fetching and the manifest name for identifying the marketplace afterwards.
-Both are stable.
+The marketplace is added as `AltDoug/claude-plugins`, the address on GitHub. Afterwards its name is
+`altdoug-plugins`, for example in `/plugin marketplace update altdoug-plugins`.
 
-## Catalog
+## How it is made
 
-| Plugin | What it does | Source |
-|---|---|---|
-| `found-issues` | Remembers the problems your agent notices, and brings them back when they matter. | [AltDoug/found-issues](https://github.com/AltDoug/found-issues) |
+This repository holds only the two catalogs, `.claude-plugin/marketplace.json` for Claude Code and
+`.agents/plugins/marketplace.json` for Codex. Each plugin lives in its own repository and has its own
+releases. Found Issues is installed from the branch `plugin` there, which every release fills,
+so nothing has to change here for a new version. [Contribute](CONTRIBUTING.md)
 
-## How this is structured
-
-This repo is an **aggregator marketplace** — it contains only `marketplace.json` and pointers to other repos where the actual plugin code lives. Each plugin is its own standalone repo, versioned and shipped independently.
-
-This pattern lets you install one marketplace and pick the tools you want, without coupling unrelated projects to a single release cycle.
-
-## Adding a plugin
-
-When a new plugin ships, add it to `marketplace.json`'s `plugins` array:
-
-```json
-{
-  "name": "your-plugin",
-  "description": "...",
-  "version": "0.1.0",
-  "source": {
-    "source": "github",
-    "repo": "AltDoug/your-plugin"
-  }
-}
-```
-
-Bump `version` on each release of the source plugin to trigger `/plugin update` for installed users.
-
-## License
-
-MIT — see [LICENSE](LICENSE). Each plugin in the catalog has its own license; check the source repo.
+MIT, see [LICENSE](LICENSE). Each plugin has a license of its own.
