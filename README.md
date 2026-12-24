@@ -38,7 +38,7 @@ Both are stable.
 
 | Plugin | What it does | Source |
 |---|---|---|
-| `found-issues` | Markdown-based issue tracker. Claude logs out-of-scope issues; entries auto-flip to fixed on PR merge or commit-fix. | [AltDoug/found-issues](https://github.com/AltDoug/found-issues) |
+| `found-issues` | Remembers the problems your agent notices, and brings them back when they matter. | [AltDoug/found-issues](https://github.com/AltDoug/found-issues) |
 
 ## How this is structured
 
