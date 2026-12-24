@@ -7,12 +7,12 @@
   "plugins": [
     {
       "name": "found-issues",
-      "description": "Markdown-based issue tracker for AI agents. Claude logs out-of-scope issues; entries auto-flip to fixed on PR merge or commit-fix.",
-      "version": "3.16.2",
+      "description": "Remembers the problems your agent notices, and brings them back when they matter.",
+      "version": "4.0.0",
       "source": {
         "source": "url",
         "url": "https://github.com/AltDoug/found-issues.git",
-        "ref": "v3.16.2"
+        "ref": "plugin"
       }
     }
   ]
