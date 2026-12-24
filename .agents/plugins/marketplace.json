@@ -9,7 +9,8 @@
       "description": "Markdown-based issue tracker for AI agents. Dual-harness: skills on Codex via .codex-plugin, hooks via found-issues install-codex-hooks. Entries auto-flip to fixed on PR merge or commit-fix.",
       "source": {
         "source": "url",
-        "url": "https://github.com/AltDoug/found-issues.git"
+        "url": "https://github.com/AltDoug/found-issues.git",
+        "ref": "v3.16.2"
       },
       "policy": {
         "installation": "AVAILABLE",
